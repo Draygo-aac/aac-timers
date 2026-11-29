@@ -4,7 +4,7 @@ local TimerAddon = {
     name = "Timer",
     author = "Delarme",
     desc = "Timer windows",
-    version = "1.2.2"
+    version = "1.2.3"
 }
 --692,495
 CLOCKBTN = {
@@ -95,7 +95,7 @@ function SettingsChanged()
         
         table.insert(persistentData, data)
     end
-    api.File:Write("timers/data/_globals.lua", persistentData)
+    api.File:Write("timers/.data/_globals.lua", persistentData)
 end
 
 function CloseTimer(wnd)
@@ -189,7 +189,7 @@ local function OnLoad()
     clockBtn:SetHandler("OnClick", ClockBtnOnClick)
     
     -- load data
-    data = api.File:Read("timers/data/_globals.lua")
+    data = api.File:Read("timers/.data/_globals.lua")
     if data ~= nil then
         for i = 1, #data do
             record = data[i]
